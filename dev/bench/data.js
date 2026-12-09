@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796793350882,
+  "lastUpdate": 1796801263882,
   "repoUrl": "https://github.com/komainu8/groonga",
   "entries": {
     "Benchmark": [
@@ -24942,6 +24942,144 @@ window.BENCHMARK_DATA = {
             "value": 0.5272493899999517,
             "unit": "s/iter",
             "extra": "iterations: 5\ncpu: 0.0018249999999837563 s\nthreads: undefined"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "horimoto@clear-code.com",
+            "name": "Horimoto Yasuhiro",
+            "username": "komainu8"
+          },
+          "committer": {
+            "email": "horimoto@clear-code.com",
+            "name": "Horimoto Yasuhiro",
+            "username": "komainu8"
+          },
+          "distinct": true,
+          "id": "0e7a7e18c235a045c138c189a27ac16f7acf9180",
+          "message": "ja: allocate a new EINFO segment before index updates\n\ngrn_ja_ensure_einfo_segment() only checked free segments. Only\ngrn_ja_replace() allocated a new EINFO segment. If hooks updated\nindexes first and grn_ja_replace() then couldn't allocate a new EINFO\nsegment, a search could find the record by a value that the column\nnever stored. Another writer also could use up the free segments that\nthe new EINFO segment needs between the check and the allocation.\n\nAllocate the new EINFO segment in grn_ja_ensure_einfo_segment() while\nholding the JA lock. The free-segment check and the allocation are now\natomic and both run before hooks update indexes. The allocation uses\nthe (n_ginfo_reserved_segments + 1)-th free segment so that free\nsegments reserved for new GINFO segments stay available.\n\ngrn_ja_replace() keeps its own allocation path. Some callers don't go\nthrough grn_ja_ensure_einfo_segment(): grn_cache values, grn_config\nvalues and column specs call grn_ja_put() directly. They don't run\nhooks, so allocating lazily in grn_ja_replace() is still safe for\nthem. We keep the EINFO allocation in grn_ja_replace() because these\ncallers still rely on this own allocation path.\n\nAdd the following 2 tests:\n\n1. enough_space: a set that needs a new EINFO segment allocates it\n   before hooks run and stores the value.\n\n2. not_enough_space: a set fails before hooks run when no free\n   segment can be used for a new EINFO segment, and the check shows\n   that no new EINFO segment is allocated.",
+          "timestamp": "2026-12-09T15:58:02+09:00",
+          "tree_id": "69db2808a3db2fba6d9c8c0b6924f3e6f6976ef8",
+          "url": "https://github.com/komainu8/groonga/commit/0e7a7e18c235a045c138c189a27ac16f7acf9180"
+        },
+        "date": 1796801262402,
+        "tool": "googlecpp",
+        "benches": [
+          {
+            "name": "stdio: json|json: load/data/multiple",
+            "value": 0.355864380999833,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.008900999999999937 s\nthreads: undefined"
+          },
+          {
+            "name": "stdio: json|json: load/data/short_text",
+            "value": 0.2436535309999499,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.007096000000000047 s\nthreads: undefined"
+          },
+          {
+            "name": "stdio: json|json: select/olap/multiple",
+            "value": 0.015180079999822738,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0005250000000001642 s\nthreads: undefined"
+          },
+          {
+            "name": "stdio: json|json: select/olap/n_workers/multiple",
+            "value": 0.023200788999815813,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0005350000000002852 s\nthreads: undefined"
+          },
+          {
+            "name": "stdio: json|json: sharding/logical_select/filter",
+            "value": 0.5292261410000947,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0008359999999987822 s\nthreads: undefined"
+          },
+          {
+            "name": "stdio: json|json: sharding/logical_select/n_workers/filter",
+            "value": 0.5499816770000052,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0007899999999999574 s\nthreads: undefined"
+          },
+          {
+            "name": "stdio: json|json: wal_recover/db/auto_recovery/column/index",
+            "value": 1.3370723620000717,
+            "unit": "s/iter",
+            "extra": "iterations: 1\ncpu: 0.00024700000000210665 s\nthreads: undefined"
+          },
+          {
+            "name": "http: json|json: load/data/multiple",
+            "value": 0.2402475820001655,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.005818000000000045 s\nthreads: undefined"
+          },
+          {
+            "name": "http: json|json: load/data/short_text",
+            "value": 0.14879970999993475,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.01242 s\nthreads: undefined"
+          },
+          {
+            "name": "http: json|json: select/olap/multiple",
+            "value": 0.019961178999778895,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0016720000000000346 s\nthreads: undefined"
+          },
+          {
+            "name": "http: json|json: select/olap/n_workers/multiple",
+            "value": 0.021718679000059637,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.005707000000000018 s\nthreads: undefined"
+          },
+          {
+            "name": "http: json|json: sharding/logical_select/filter",
+            "value": 0.5256845140000905,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0020469999999992994 s\nthreads: undefined"
+          },
+          {
+            "name": "http: json|json: sharding/logical_select/n_workers/filter",
+            "value": 0.5488315619999184,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.002008000000005228 s\nthreads: undefined"
+          },
+          {
+            "name": "http: apache-arrow|apache-arrow: load/data/multiple",
+            "value": 0.06045862400014812,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0063819999999999155 s\nthreads: undefined"
+          },
+          {
+            "name": "http: apache-arrow|apache-arrow: load/data/short_text",
+            "value": 0.05970173700006853,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.006979000000000207 s\nthreads: undefined"
+          },
+          {
+            "name": "http: apache-arrow|apache-arrow: select/olap/multiple",
+            "value": 0.02568221000012727,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0018540000000000223 s\nthreads: undefined"
+          },
+          {
+            "name": "http: apache-arrow|apache-arrow: select/olap/n_workers/multiple",
+            "value": 0.02789478500005771,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0019129999999997205 s\nthreads: undefined"
+          },
+          {
+            "name": "http: apache-arrow|apache-arrow: sharding/logical_select/filter",
+            "value": 0.5362738960000115,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.00851700000000305 s\nthreads: undefined"
+          },
+          {
+            "name": "http: apache-arrow|apache-arrow: sharding/logical_select/n_workers/filter",
+            "value": 0.5550852220000024,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.008680999999999162 s\nthreads: undefined"
           }
         ]
       }
