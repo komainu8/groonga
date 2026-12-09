@@ -1,0 +1,14 @@
+#@require-input-type apache-arrow
+
+table_create Memos TABLE_NO_KEY
+column_create Memos content COLUMN_SCALAR ShortText
+
+load --table Memos
+[
+["content"],
+["a"],
+["b"],
+["c"]
+]
+
+select Memos --output_columns _id,content
