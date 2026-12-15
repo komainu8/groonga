@@ -2849,7 +2849,7 @@ static grn_rc
 grn_ja_einfo_segment_allocate(grn_ctx *ctx, grn_ja *ja, grn_id id)
 {
   const char *tag = "[ja][einfo]";
-  uint32_t n_ginfo_reserved_segments = grn_ja_n_reserved_ginfo_segments(ja);
+  uint32_t n_ginfo_reserved_segments = 0;
   uint32_t n_free_segments = 0;
   uint32_t segment = grn_ja_n_data_segments;
   if (ja->header->n_free_segments) {
@@ -2873,6 +2873,8 @@ grn_ja_einfo_segment_allocate(grn_ctx *ctx, grn_ja *ja, grn_id id)
         }
       }
     }
+  } else {
+    segment = grn_ja_find_free_segment(ja);
   }
   if (segment == grn_ja_n_data_segments) {
     grn_obj_set_error(ctx,
