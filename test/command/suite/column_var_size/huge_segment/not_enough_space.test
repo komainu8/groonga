@@ -1,0 +1,14 @@
+#$GRN_JA_N_DATA_SEGMENTS=2064
+
+table_create Memos TABLE_HASH_KEY ShortText
+column_create Memos content COLUMN_SCALAR Text
+
+check --obj Memos.content
+
+# EINFO uses one segment. The value needs two consecutive HUGE segments.
+# We must leave 2,062 free segments for GINFO.
+#@disable-logging
+#@generate-series 1 1 Memos '{"_key" => "memo", "content" => "x" * (4 * 1024 * 1024 + 1)}'
+#@enable-logging
+
+check --obj Memos.content
