@@ -3668,6 +3668,10 @@ grn_ja_alloc_sequential(grn_ctx *ctx, grn_ja_alloc_data *data)
   uint32_t data_size = grn_ja_compute_sequence_data_size(element_size);
   data->wal_data.segment = *(ja->header->curr_seg);
   data->wal_data.position = *(ja->header->curr_pos);
+  grn_rc rc = grn_ja_check_space_for_data_segments(ctx, data, 1);
+  if (rc != GRN_SUCCESS) {
+    return rc;
+  }
   if (data->wal_data.position + data_size > JA_SEGMENT_SIZE) {
     uint32_t segment = grn_ja_find_free_segment(ja);
     if (segment == grn_ja_n_data_segments) {

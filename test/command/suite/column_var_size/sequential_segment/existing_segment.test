@@ -1,0 +1,21 @@
+#$GRN_JA_N_DATA_SEGMENTS=2064
+
+table_create Memos TABLE_HASH_KEY ShortText
+column_create Memos content COLUMN_SCALAR Text
+
+# Allocate a SEQUENTIAL segment for the first value.
+#@disable-logging
+#@generate-series 1 1 Memos '{"_key" => "memo#{i}", "content" => "x" * (64 * 1024 + 1)}'
+#@enable-logging
+
+check --obj Memos.content
+
+# All 2,062 free segments are reserved for GINFO.
+# The second value fits in the existing SEQUENTIAL segment.
+#@disable-logging
+#@generate-series 2 2 Memos '{"_key" => "memo#{i}", "content" => "x" * (64 * 1024 + 1)}'
+#@enable-logging
+
+check --obj Memos.content
+
+select Memos --filter 'content != ""' --output_columns _key
