@@ -1,0 +1,55 @@
+table_create Memos TABLE_HASH_KEY ShortText
+[[0,0.0,0.0],true]
+column_create Memos content COLUMN_SCALAR Text
+[[0,0.0,0.0],true]
+load --table Memos
+[
+{"_key": "memo", "content": "groonga!"}
+]
+[[0,0.0,0.0],1]
+load --table Memos
+[
+{"_key": "memo", "content": "groonga!mroonga!"}
+]
+[
+  [
+    [
+      -13,
+      0.0,
+      0.0
+    ],
+    "[ja][alloc][Memos.content][1] no space for new data segments: free:2062 required segments:2063: path:<db/db.0000101>"
+  ],
+  1
+]
+#|e| [ja][alloc][Memos.content][1] no space for new data segments: free:2062 required segments:2063: path:<db/db.0000101>
+#|e| [table][load][Memos][content] failed to set column value: [ja][alloc][Memos.content][1] no space for new data segments: free:2062 required segments:2063: path:<db/db.0000101>: key: <"memo">, value: <"groonga!mroonga!">
+select Memos --output_columns _key,content
+[
+  [
+    0,
+    0.0,
+    0.0
+  ],
+  [
+    [
+      [
+        1
+      ],
+      [
+        [
+          "_key",
+          "ShortText"
+        ],
+        [
+          "content",
+          "Text"
+        ]
+      ],
+      [
+        "memo",
+        "groonga!"
+      ]
+    ]
+  ]
+]

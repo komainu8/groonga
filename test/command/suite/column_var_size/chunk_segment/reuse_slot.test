@@ -1,0 +1,20 @@
+#$GRN_JA_N_DATA_SEGMENTS=2064
+
+table_create Memos TABLE_HASH_KEY ShortText
+column_create Memos content COLUMN_SCALAR Text
+
+# Free JA_N_GARBAGES_TH + 1 slots so that the next value can reuse one.
+#@disable-logging
+#@generate-series 1 11 Memos '{"_key" => "memo#{i}", "content" => "groonga!"}'
+#@enable-logging
+
+delete Memos --filter true
+
+# GINFO used one of the reserved segments. Reusing a slot needs no new
+# segment and leaves 10 free slots in GINFO.
+load --table Memos
+[
+{"_key": "new", "content": "mroonga!"}
+]
+
+check --obj Memos.content

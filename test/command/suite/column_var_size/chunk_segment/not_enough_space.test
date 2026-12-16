@@ -1,0 +1,18 @@
+#$GRN_JA_N_DATA_SEGMENTS=2064
+
+table_create Memos TABLE_HASH_KEY ShortText
+column_create Memos content COLUMN_SCALAR Text
+
+# The 8 B CHUNK leaves just enough space for GINFO.
+load --table Memos
+[
+{"_key": "memo", "content": "groonga!"}
+]
+
+# The replacement needs a new CHUNK with 16 B slots.
+load --table Memos
+[
+{"_key": "memo", "content": "groonga!mroonga!"}
+]
+
+select Memos --output_columns _key,content

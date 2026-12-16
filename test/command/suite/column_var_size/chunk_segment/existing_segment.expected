@@ -1,0 +1,43 @@
+table_create Memos TABLE_HASH_KEY ShortText
+[[0,0.0,0.0],true]
+column_create Memos content COLUMN_SCALAR Text
+[[0,0.0,0.0],true]
+load --table Memos
+[
+{"_key": "memo1", "content": "groonga!"},
+{"_key": "memo2", "content": "mroonga!"}
+]
+[[0,0.0,0.0],2]
+select Memos --output_columns _key,content
+[
+  [
+    0,
+    0.0,
+    0.0
+  ],
+  [
+    [
+      [
+        2
+      ],
+      [
+        [
+          "_key",
+          "ShortText"
+        ],
+        [
+          "content",
+          "Text"
+        ]
+      ],
+      [
+        "memo1",
+        "groonga!"
+      ],
+      [
+        "memo2",
+        "mroonga!"
+      ]
+    ]
+  ]
+]

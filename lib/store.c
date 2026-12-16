@@ -3482,6 +3482,10 @@ grn_ja_alloc_chunk(grn_ctx *ctx, grn_ja_alloc_data *data)
   }
   ja_pos *vp = &(ja->header->free_elements[chunk_variation]);
   if (vp->seg == 0) {
+    grn_rc rc = grn_ja_check_space_for_data_segments(ctx, data, 1);
+    if (rc != GRN_SUCCESS) {
+      return rc;
+    }
     uint32_t seg = grn_ja_find_free_segment(ja);
     if (seg == grn_ja_n_data_segments) {
       grn_obj_set_error(ctx,

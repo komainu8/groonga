@@ -1,0 +1,14 @@
+#$GRN_JA_N_DATA_SEGMENTS=2064
+
+table_create Memos TABLE_HASH_KEY ShortText
+column_create Memos content COLUMN_SCALAR Text
+
+# The second value fits in the same CHUNK even when all remaining free
+# segments are reserved for GINFO.
+load --table Memos
+[
+{"_key": "memo1", "content": "groonga!"},
+{"_key": "memo2", "content": "mroonga!"}
+]
+
+select Memos --output_columns _key,content
