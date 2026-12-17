@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797480919841,
+  "lastUpdate": 1797484024937,
   "repoUrl": "https://github.com/komainu8/groonga",
   "entries": {
     "Benchmark": [
@@ -32256,6 +32256,144 @@ window.BENCHMARK_DATA = {
             "value": 0.5697023209999088,
             "unit": "s/iter",
             "extra": "iterations: 5\ncpu: 0.002846999999985722 s\nthreads: undefined"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "horimoto@clear-code.com",
+            "name": "Horimoto Yasuhiro",
+            "username": "komainu8"
+          },
+          "committer": {
+            "email": "horimoto@clear-code.com",
+            "name": "Horimoto Yasuhiro",
+            "username": "komainu8"
+          },
+          "distinct": true,
+          "id": "51034cad60c33217bb9daaf0da1b823f1cbc04a9",
+          "message": "ja: implement opening an existing partition map",
+          "timestamp": "2026-12-17T12:30:52+09:00",
+          "tree_id": "c331fd4396a81d255c84782f9146180aea69103b",
+          "url": "https://github.com/komainu8/groonga/commit/51034cad60c33217bb9daaf0da1b823f1cbc04a9"
+        },
+        "date": 1797484022917,
+        "tool": "googlecpp",
+        "benches": [
+          {
+            "name": "stdio: json|json: load/data/multiple",
+            "value": 0.1896593089999783,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.006999000000000227 s\nthreads: undefined"
+          },
+          {
+            "name": "stdio: json|json: load/data/short_text",
+            "value": 0.13254451200003814,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.005169999999999633 s\nthreads: undefined"
+          },
+          {
+            "name": "stdio: json|json: select/olap/multiple",
+            "value": 0.008622448999972221,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.00022299999999997322 s\nthreads: undefined"
+          },
+          {
+            "name": "stdio: json|json: select/olap/n_workers/multiple",
+            "value": 0.00856266300002062,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0002239999999998632 s\nthreads: undefined"
+          },
+          {
+            "name": "stdio: json|json: sharding/logical_select/filter",
+            "value": 0.29176638099994534,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0007570000000001187 s\nthreads: undefined"
+          },
+          {
+            "name": "stdio: json|json: sharding/logical_select/n_workers/filter",
+            "value": 0.34624736299997494,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0007730000000003012 s\nthreads: undefined"
+          },
+          {
+            "name": "stdio: json|json: wal_recover/db/auto_recovery/column/index",
+            "value": 0.7257079650000264,
+            "unit": "s/iter",
+            "extra": "iterations: 1\ncpu: 0.00014399999999997748 s\nthreads: undefined"
+          },
+          {
+            "name": "http: json|json: load/data/multiple",
+            "value": 0.12184035999996468,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0058320000000000455 s\nthreads: undefined"
+          },
+          {
+            "name": "http: json|json: load/data/short_text",
+            "value": 0.07812010199995711,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0045220000000000815 s\nthreads: undefined"
+          },
+          {
+            "name": "http: json|json: select/olap/multiple",
+            "value": 0.00992219799996974,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0010550000000001947 s\nthreads: undefined"
+          },
+          {
+            "name": "http: json|json: select/olap/n_workers/multiple",
+            "value": 0.009976521000055527,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0012879999999999836 s\nthreads: undefined"
+          },
+          {
+            "name": "http: json|json: sharding/logical_select/filter",
+            "value": 0.3149514039999417,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.002471999999998753 s\nthreads: undefined"
+          },
+          {
+            "name": "http: json|json: sharding/logical_select/n_workers/filter",
+            "value": 0.30988001400010035,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0019289999999977936 s\nthreads: undefined"
+          },
+          {
+            "name": "http: apache-arrow|apache-arrow: load/data/multiple",
+            "value": 0.03631632400004037,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.005582999999999949 s\nthreads: undefined"
+          },
+          {
+            "name": "http: apache-arrow|apache-arrow: load/data/short_text",
+            "value": 0.039046492000125,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0056199999999994865 s\nthreads: undefined"
+          },
+          {
+            "name": "http: apache-arrow|apache-arrow: select/olap/multiple",
+            "value": 0.01576105600003075,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.001752000000000295 s\nthreads: undefined"
+          },
+          {
+            "name": "http: apache-arrow|apache-arrow: select/olap/n_workers/multiple",
+            "value": 0.01583714099996314,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.0011619999999994551 s\nthreads: undefined"
+          },
+          {
+            "name": "http: apache-arrow|apache-arrow: sharding/logical_select/filter",
+            "value": 0.3076828960000171,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.002037000000002176 s\nthreads: undefined"
+          },
+          {
+            "name": "http: apache-arrow|apache-arrow: sharding/logical_select/n_workers/filter",
+            "value": 0.3219339410001112,
+            "unit": "s/iter",
+            "extra": "iterations: 5\ncpu: 0.002763000000000293 s\nthreads: undefined"
           }
         ]
       }
